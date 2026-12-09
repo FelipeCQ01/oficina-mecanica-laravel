@@ -60,7 +60,7 @@ O sistema também utiliza migrations para a estruturação do banco e seeders pa
 **1. Clone o repositório:**
 
 ```bash
-git clone https://github.com/felipcoqueiroz-profissional/oficina-mecanica-laravel.git
+git clone https://github.com/FelipeCQ01/oficina-mecanica-laravel.git
 ```
 
 **2. Entre na pasta:**
@@ -141,7 +141,7 @@ O código é utilizado para consolidar conhecimentos de PHP, Laravel, banco de d
 
 Estudante de Técnico em Informática, com interesse em desenvolvimento de software e tecnologias back-end.
 
-GitHub: [felipcoqueiroz-profissional](https://github.com/felipcoqueiroz-profissional)
+GitHub: [FelipeCQ01](https://github.com/FelipeCQ01)
 
 ## Status
 
