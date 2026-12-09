@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cadastro de Mecânicos</title>
+    <title>Editar Mecânico</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -14,7 +14,7 @@
 
     <div class="container mt-4">
 
-        <h1>Cadastro de Mecânicos</h1>
+        <h1>Editar Mecânico</h1>
 
     <form action="{{ route('mecanicos.update', $mecanico->id) }}" 
         method="POST" novalidate>
@@ -32,7 +32,7 @@
 
 <!-- Campos preenchidos e botão Salvar -->
     <label for="registro">Registro</label>
-    <input name="registro" class="form-control"
+    <input id="registro" name="registro" class="form-control"
         value="{{ old('registro', $mecanico->registro) }}">
         @error('registro')
     <div class="text-danger">{{ $message }}</div>
@@ -40,15 +40,15 @@
 
 </br>
     <label for="especialidade">Especialidade</label>
-    <input name="especialidade" class="form-control"
-            value="{{ old('especialidade', $mecanico->especialiadade) }}">
+    <input id="especialidade" name="especialidade" class="form-control"
+            value="{{ old('especialidade', $mecanico->especialidade) }}">
         @error('especialidade')
     <div class="text-danger">{{ $message }}</div>
         @enderror
 
 </br>
     <label for="telefone">Telefone</label>
-    <input id="nome" name="telefone" class="form-control"
+    <input id="telefone" name="telefone" class="form-control"
             value="{{ old('telefone', $mecanico->telefone) }}">
         @error('telefone')
     <div class="text-danger">{{ $message }}</div>

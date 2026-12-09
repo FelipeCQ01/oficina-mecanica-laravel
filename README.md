@@ -27,9 +27,8 @@ O módulo de mecânicos possui as operações CRUD implementadas no código:
 - Visualização dos detalhes de um mecânico.
 - Edição dos dados cadastrais.
 - Exclusão de registros com confirmação na interface.
-- Validação de campos obrigatórios e registro único.
-
-**Observação:** o módulo está passando por ajustes de validação e tratamento de exclusões associadas a serviços.
+- Validação de campos obrigatórios e registro único, com mensagens em português.
+- Proteção contra a exclusão de mecânicos que possuem serviços vinculados.
 
 ### Gerenciamento de carros e serviços
 
@@ -118,16 +117,22 @@ Acesse o módulo de mecânicos:
 
 `http://127.0.0.1:8000/mecanicos`
 
-**Observação:** o projeto contém seeders para dados de exemplo, mas a carga inicial ainda requer revisão antes de recomendar `php artisan db:seed`.
+**Dados de exemplo (opcional):** para cadastrar mecânicos, carros e serviços fictícios em um banco vazio, execute `php artisan db:seed`.
+
+## Testes
+
+```bash
+php artisan test
+```
+
+Os testes cobrem o módulo de mecânicos e usam um banco SQLite em memória, sem alterar os dados do MySQL. É necessário ter a extensão `pdo_sqlite` do PHP habilitada.
 
 ## Melhorias planejadas
 
 - Finalização do CRUD de carros.
 - Implementação do CRUD de serviços.
-- Aprimoramento dos relacionamentos entre mecânicos, carros e serviços.
-- Revisão das validações e regras de exclusão.
 - Melhorias na interface e navegação.
-- Ampliação dos testes automatizados.
+- Ampliação dos testes automatizados para carros e serviços.
 
 ## Contexto acadêmico
 
@@ -139,10 +144,10 @@ O código é utilizado para consolidar conhecimentos de PHP, Laravel, banco de d
 
 **Felipe Costa Queiroz**
 
-Estudante de Técnico em Informática, com interesse em desenvolvimento de software e tecnologias back-end.
+Técnico em Informática, com interesse em desenvolvimento de software e tecnologias back-end.
 
 GitHub: [FelipeCQ01](https://github.com/FelipeCQ01)
 
 ## Status
 
-**Em desenvolvimento** — CRUD de mecânicos implementado, com correções e expansão dos demais módulos em andamento.
+**Em desenvolvimento** — CRUD de mecânicos concluído e testado. Próximos módulos: carros e serviços.

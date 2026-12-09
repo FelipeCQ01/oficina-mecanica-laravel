@@ -5,7 +5,10 @@ use App\Http\Controllers\MecanicoController;
 //use App\Http\Controllers\CarroController;
 //use App\Http\Controllers\ServicoController;
 
-route::resource('mecanicos', MecanicoController::class);
+// A página inicial leva direto para a lista de mecânicos.
+Route::redirect('/', '/mecanicos');
+
+Route::resource('mecanicos', MecanicoController::class);
 // Route::get('/teste', function () {
 //     return 'Sistema da Oficina Mecânica funcionando!';
 // });

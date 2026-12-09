@@ -29,7 +29,7 @@ class MecanicoController extends Controller
         'nome' => 'required|string|max:255',
         'registro' => 'required|string|max:255|unique:mecanicos,registro',
         'especialidade' => 'required|string|max:255',
-        'telefone' => 'required|string|max:255',
+        'telefone' => 'required|string|max:20',
     ],
     
     [
@@ -38,6 +38,7 @@ class MecanicoController extends Controller
         'registro.unique' => 'Este registro já está cadastrado.',
         'especialidade.required' => 'Informe a especialidade.',
         'telefone.required' => 'Informe o telefone.',
+        'telefone.max' => 'O telefone deve ter no máximo 20 caracteres.',
     ]
     
     
@@ -48,7 +49,7 @@ class MecanicoController extends Controller
 
     //redirect() leva o usuário à listagem.
     return redirect()->route('mecanicos.index')
-        ->with('success', 'Registro adiconado com sucesso!!');
+        ->with('success', 'Registro adicionado com sucesso!');
     }
 
     public function edit($id)
@@ -64,17 +65,18 @@ class MecanicoController extends Controller
         'nome' => 'required|string|max:255',
         'registro' => 'required|string|max:255|unique:mecanicos,registro,'.$mecanico->id,
         'especialidade' => 'required|string|max:255',
-        'telefone' => 'required|string|max:255',
-       
-        // Segundo argumento de validate():
+        'telefone' => 'required|string|max:20',
+        ],
+
+        // Segundo argumento de validate(): mensagens personalizadas.
         [
         'nome.required' => 'Informe o nome do mecânico.',
         'registro.required' => 'Informe o registro.',
         'registro.unique' => 'Este registro já está cadastrado.',
         'especialidade.required' => 'Informe a especialidade.',
         'telefone.required' => 'Informe o telefone.',
-        ]
-     ]);
+        'telefone.max' => 'O telefone deve ter no máximo 20 caracteres.',
+        ]);
 
         $mecanico->update($dados);
 
@@ -84,10 +86,13 @@ class MecanicoController extends Controller
     public function destroy($id)
     {
         $mecanico = Mecanico::findOrFail($id);
-        
-        /* if ($mecanico->servicos()->exists()) {
-        return redirect()->route('mecanicos.index')->with('error', 'Mecânico possui serviços vinculados.'); }*/
-        
+
+        // Não exclui quem tem serviços, para não perder o histórico da oficina.
+        if ($mecanico->servicos()->exists()) {
+            return redirect()->route('mecanicos.index')
+                ->with('error', 'Este mecânico possui serviços vinculados e não pode ser excluído.');
+        }
+
         $mecanico->delete();
         return redirect()->route('mecanicos.index')->with('success', 'Mecânico excluído!');
     }
